@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hub de Gestão Socioambiental - SIGAM</title>
+    
+    <!-- Favicon de Plantinha (Emoji) usando SVG data URI -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
+    
+    <!-- Fontes: Outfit (Títulos) e Inter (Textos) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome para os ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <!-- Tailwind CSS (via CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Configuração do Tailwind com tema de Sustentabilidade -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        // Paleta Natureza / Eco
+                        ecogreen: {
+                            50: '#F0F9F4',  // Fundo super claro
+                            100: '#DDF0E3', // Fundo claro
+                            200: '#BDE0CA', // Destaques suaves
+                            500: '#2E8B57', // Verde principal (Sea Green)
+                            600: '#247046', // Hover
+                            800: '#113A24', // Texto escuro / Navbar
+                            900: '#0A2416', // Texto muito escuro
+                        },
+                        // Paleta Água / Planeta
+                        ecoblue: {
+                            50: '#F0F7FB',
+                            100: '#DDF0F9',
+                            500: '#0277BD', // Azul principal
+                            600: '#015B91',
+                            800: '#012D4A',
+                        },
+                        // Paleta Terra / Areia para contrastes sutis
+                        earth: {
+                            50: '#FCFAF8',
+                        }
+                    },
+                    animation: {
+                        'blob': 'blob 15s infinite',
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.05)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.95)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilos adicionais para texturas sutis */
+        body {
+            background-color: #FCFAF8; /* Fundo cor de areia bem claro */
+            background-image: radial-gradient(#2E8B57 0.5px, transparent 0.5px);
+            background-size: 32px 32px;
+            background-color: #FCFAF8;
+            /* Suavizando o padrão de bolinhas de fundo */
+            backdrop-filter: blur(3px); 
+        }
+        .glass-nav {
+            background: rgba(17, 58, 36, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        .card-eco {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-eco:hover {
+            transform: translateY(-8px);
+        }
+    </style>
+</head>
+
+<body class="text-ecogreen-900 flex flex-col min-h-screen relative overflow-x-hidden antialiased">
+
+    <!-- Efeitos de Luz no Fundo (Blobs orgânicos animados) -->
+    <div class="fixed top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
+        <!-- Mancha Verde (Folhas) -->
+        <div class="absolute -top-[10%] -left-[5%] w-[60vw] h-[60vw] rounded-full bg-ecogreen-200/40 blur-[100px] animate-blob mix-blend-multiply"></div>
+        <!-- Mancha Azul (Água) -->
+        <div class="absolute top-[20%] -right-[10%] w-[50vw] h-[50vw] rounded-full bg-ecoblue-100/60 blur-[100px] animate-blob mix-blend-multiply" style="animation-delay: 2s;"></div>
+        <!-- Mancha Amarela/Areia (Sol/Terra) -->
+        <div class="absolute -bottom-[20%] left-[20%] w-[40vw] h-[40vw] rounded-full bg-yellow-100/40 blur-[100px] animate-blob mix-blend-multiply" style="animation-delay: 4s;"></div>
+    </div>
+
+   
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="flex-grow flex flex-col items-center justify-center py-16 px-4 sm:px-6 lg:px-8 relative z-10">
+        
+        <!-- Header / Hero -->
+        <div class="text-center max-w-3xl mx-auto mb-16 animate-fade-in-up">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-ecogreen-100 text-ecogreen-600 text-sm font-semibold uppercase tracking-widest mb-6 border border-ecogreen-200">
+                <i class="fa-solid fa-chart-line"></i> Hub de Monitoramento
+            </div>
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-ecogreen-800 tracking-tight mb-6 drop-shadow-sm leading-tight">
+                 Plano de <span class="text-transparent bg-clip-text bg-gradient-to-r from-ecogreen-500 to-emerald-400">Logística Sustentável</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-ecogreen-900/70 leading-relaxed font-sans max-w-2xl mx-auto font-medium">
+                Visualizar e gerenciar respostas.
+            </p>
+        </div>
+
+        <!-- Grid de Cartões -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl w-full">
+            
+            <!-- CARTÃO: PAINEL MENSAL (Foco: Recursos / Verde) -->
+            <a href="https://script.google.com/a/macros/tjac.jus.br/s/AKfycbxWMBriEi4ALQV69wVsQbK1fqczdsiM4UD5VyudeM89uuCwSqww-VGwlvMAAo3pIlpQ/exec?page=gerencial" class="card-eco group relative overflow-hidden flex flex-col items-center p-10 bg-white/80 backdrop-blur-md rounded-[2.5rem] border border-white/50 shadow-xl shadow-ecogreen-900/5 hover:shadow-2xl hover:shadow-ecogreen-500/20 text-center text-decoration-none z-10">
+                
+                <!-- Ícone de Fundo (Marca d'água) -->
+                <i class="fa-solid fa-leaf absolute -bottom-10 -right-10 text-[12rem] text-ecogreen-50 opacity-50 -rotate-12 group-hover:scale-110 transition-transform duration-700 pointer-events-none -z-10"></i>
+
+                <!-- Ícone Principal -->
+                <div class="relative w-20 h-20 mb-6 rounded-full bg-gradient-to-tr from-ecogreen-100 to-ecogreen-50 text-ecogreen-600 flex items-center justify-center text-3xl shadow-inner group-hover:scale-110 transition-transform duration-500 border border-ecogreen-200/50">
+                    <div class="absolute inset-0 rounded-full bg-ecogreen-400 opacity-0 group-hover:opacity-20 blur-md transition-opacity duration-500"></div>
+                    <i class="fa-solid fa-seedling drop-shadow-sm relative z-10"></i>
+                </div>
+                
+                <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-ecogreen-800 mb-4 group-hover:text-ecogreen-500 transition-colors">
+                    PLS Mensal
+                </h3>
+                
+                <p class="font-sans text-ecogreen-900/60 text-base leading-relaxed mb-10 flex-grow px-2">
+                    Acompanhamento periódico do consumo de energia, água, papel, impressões, gestão de resíduos e despesas com telefonia.
+                </p>
+                
+                <!-- Botão interno -->
+                <div class="w-full py-4 px-6 rounded-2xl font-bold text-sm tracking-widest uppercase flex items-center justify-center gap-3 bg-ecogreen-50 text-ecogreen-600 border border-ecogreen-100 group-hover:bg-ecogreen-500 group-hover:text-white group-hover:border-ecogreen-500 group-hover:shadow-lg group-hover:shadow-ecogreen-500/30 transition-all duration-300">
+                    Acessar Respostas <i class="fa-solid fa-arrow-right transition-transform duration-300 group-hover:translate-x-2"></i>
+                </div>
+            </a>
+
+            <!-- CARTÃO: PAINEL ANUAL (Foco: Global / Água / Azul e Verde) -->
+            <a href="https://script.google.com/a/macros/tjac.jus.br/s/AKfycbwn9VIGO6JcqVNrmT6ZxFgbkOSUybb_6fx95WACSNSrhS9p7Z69hNrexjyUgUD6j8-QzA/exec?page=gerencial" class="card-eco group relative overflow-hidden flex flex-col items-center p-10 bg-white/80 backdrop-blur-md rounded-[2.5rem] border border-white/50 shadow-xl shadow-ecoblue-900/5 hover:shadow-2xl hover:shadow-ecoblue-500/20 text-center text-decoration-none z-10">
+                
+                <!-- Ícone de Fundo (Marca d'água) -->
+                <i class="fa-solid fa-earth-americas absolute -bottom-10 -right-10 text-[12rem] text-ecoblue-50 opacity-50 rotate-12 group-hover:scale-110 transition-transform duration-700 pointer-events-none -z-10"></i>
+
+                <!-- Ícone Principal -->
+                <div class="relative w-20 h-20 mb-6 rounded-full bg-gradient-to-tr from-ecoblue-100 to-ecoblue-50 text-ecoblue-600 flex items-center justify-center text-3xl shadow-inner group-hover:scale-110 transition-transform duration-500 border border-ecoblue-200/50">
+                    <div class="absolute inset-0 rounded-full bg-ecoblue-400 opacity-0 group-hover:opacity-20 blur-md transition-opacity duration-500"></div>
+                    <i class="fa-solid fa-globe drop-shadow-sm relative z-10"></i>
+                </div>
+                
+                <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-ecogreen-800 mb-4 group-hover:text-ecoblue-600 transition-colors">
+                    PLS Anual
+                </h3>
+                
+                <p class="font-sans text-ecogreen-900/60 text-base leading-relaxed mb-10 flex-grow px-2">
+                    Visão macro: Inventário Carbono Zero, gestão da frota, ações de equidade e diversidade, e avaliação de grandes contratos.
+                </p>
+                
+                <!-- Botão interno -->
+                <div class="w-full py-4 px-6 rounded-2xl font-bold text-sm tracking-widest uppercase flex items-center justify-center gap-3 bg-ecoblue-50 text-ecoblue-600 border border-ecoblue-100 group-hover:bg-ecoblue-600 group-hover:text-white group-hover:border-ecoblue-600 group-hover:shadow-lg group-hover:shadow-ecoblue-500/30 transition-all duration-300">
+                    Acessar Respostas <i class="fa-solid fa-arrow-right transition-transform duration-300 group-hover:translate-x-2"></i>
+                </div>
+            </a>
+
+        </div>
+    </main>
+
+</body>
+</html>
